@@ -128,7 +128,7 @@ export default class ContentEditable extends React.Component<Props> {
 
 export type ContentEditableEvent = React.SyntheticEvent<any, Event> & { target: { value: string } };
 type Modify<T, R> = Pick<T, Exclude<keyof T, keyof R>> & R;
-type DivProps = Modify<JSX.IntrinsicElements["div"], { onChange: ((event: ContentEditableEvent) => void) }>;
+type DivProps = Modify<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, { onChange: ((event: ContentEditableEvent) => void) }>;
 
 export interface Props extends DivProps {
   html: string,
@@ -136,5 +136,6 @@ export interface Props extends DivProps {
   tagName?: string,
   className?: string,
   style?: Object,
+  placeholder?: string,
   innerRef?: React.RefObject<HTMLElement> | Function,
 }
